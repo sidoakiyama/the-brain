@@ -614,20 +614,20 @@ function vFlag(c,k){
  c.strokeStyle='#93a4b6';c.lineWidth=1;c.strokeRect(x,y,w,h);
 }
 function vPattern(l,i){
- const sides=l<2?3+i%2:l<4?5+i%3:6+i%4;
+ const sides=l<2?3+Math.floor(Math.random()*3):l<4?5+Math.floor(Math.random()*3):6+Math.floor(Math.random()*4);
  if(l<3)return {kind:'shape',sides,answer:String(sides),aliases:[String(sides),sides+'個',sides+'つ'],prompt:l===0?'この形の角はいくつ？':'この多角形の頂点はいくつ？',explain:'角・頂点は '+sides+' 個。',choices:[sides-1,sides,sides+1,sides+2].map(String)};
- if(l<5){let n=3+i%2;return {kind:'grid',n,answer:String(n*n),aliases:[String(n*n),n*n+'個'],prompt:'最も小さい正方形は何個？',explain:n+'×'+n+'＝'+n*n,choices:[n*n,n*n-1,n*n+n,n*n+1].map(String)}}
- let n=3+i%3;const count=n*(n+1)*(2*n+1)/6;return {kind:'grid',n,answer:String(count),aliases:[String(count),count+'個'],prompt:'大小すべての正方形は何個？',explain:'1²＋2²＋…＋'+n+'²＝'+count,choices:[count,count+n,count-n,count+n*n].map(String)};
+ if(l<5){let n=3+Math.floor(Math.random()*2);return {kind:'grid',n,answer:String(n*n),aliases:[String(n*n),n*n+'個'],prompt:'最も小さい正方形は何個？',explain:n+'×'+n+'＝'+n*n,choices:[n*n,n*n-1,n*n+n,n*n+1].map(String)}}
+ let n=3+Math.floor(Math.random()*3);const count=n*(n+1)*(2*n+1)/6;return {kind:'grid',n,answer:String(count),aliases:[String(count),count+'個'],prompt:'大小すべての正方形は何個？',explain:'1²＋2²＋…＋'+n+'²＝'+count,choices:[count,count+n,count-n,count+n*n].map(String)};
 }
 function vMake(l,i,used){
  const type=i%4;let pool;
  if(type<2){
   const start=l<2?0:l<4?4:l<6?8:14,end=l<2?8:l<4?12:l<6?18:24;
   pool=V_OBJECTS.slice(start,end);let q=shuffle(pool.filter(x=>!used.has(x[2])))[0]||shuffle(pool)[0];used.add(q[2]);
-  return {type,key:q[2],answer:q[0],aliases:q[1].split('/'),prompt:type===0?'モザイクの奥にあるものは？':'このシルエットは何？',explain:'正解は '+q[0]+'。',choices:l<2?shuffle([q[0],...shuffle(pool.filter(x=>x!==q)).slice(0,3).map(x=>x[0])]):null};
+  return {type,key:q[2],answer:q[0],aliases:[q[0],...q[1].split('/')],prompt:type===0?'モザイクの奥にあるものは？':'このシルエットは何？',explain:'正解は '+q[0]+'。',choices:l<2?shuffle([q[0],...shuffle(pool.filter(x=>x!==q)).slice(0,3).map(x=>x[0])]):null};
  }
  if(type===2&&l===0){let q=vPattern(0,i);return {...q,type:3}}
- if(type===2){const start=l<3?0:l<5?5:l<7?12:22,end=l<3?10:l<5?20:l<7?28:V_FLAGS.length;pool=V_FLAGS.slice(start,end);let q=shuffle(pool.filter(x=>!used.has(x[2])))[0]||shuffle(pool)[0];used.add(q[2]);return {type,key:q[2],answer:q[0],aliases:q[1].split('/'),prompt:'この国旗はどこの国？',explain:'正解は '+q[0]+'。',choices:l<3?shuffle([q[0],...shuffle(pool.filter(x=>x!==q)).slice(0,3).map(x=>x[0])]):null}}
+ if(type===2){const start=l<3?0:l<5?5:l<7?12:22,end=l<3?10:l<5?20:l<7?28:V_FLAGS.length;pool=V_FLAGS.slice(start,end).filter(x=>!['ro','nl'].includes(x[2]));let q=shuffle(pool.filter(x=>!used.has(x[2])))[0]||shuffle(pool)[0];used.add(q[2]);return {type,key:q[2],answer:q[0],aliases:[q[0],...q[1].split('/')],prompt:'この国旗の配色・模様は、どの国を表す？（簡略図）',explain:'正解は '+q[0]+'。国旗は識別用の簡略図。',choices:l<3?shuffle([q[0],...shuffle(pool.filter(x=>x!==q)).slice(0,3).map(x=>x[0])]):null}}
  return {...vPattern(l,i),type:3};
 }
 function vDraw(q,full=false){
