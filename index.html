@@ -441,7 +441,7 @@ function tOpen(){
 function tHome(){tClear();T=null;show('tournament',false);goHome()}
 function tStart(){
  const players=shuffle([{name:$('name1').value.trim()||'挑戦者',you:true},...T_CPUS]);
- T={phase:'bracket',players,round:0,bracket:[[],[],[]],scores:[0,0],difficulty:level,ql:dLevel,deck:qTake(dFacts(dLevel),9,"facts:"+dLevel).reverse(),history:[]};
+ T={phase:'bracket',players,round:0,bracket:[[],[],[]],scores:[0,0],difficulty:level,ql:dLevel,deck:qTake(dFacts(dLevel),9,"facts27:"+dLevel).reverse(),history:[]};
  T.bracket[0]=Array.from({length:4},(_,i)=>({p:players.slice(i*2,i*2+2),winner:null,scores:null}));
  show('tsetup',false);show('tplay');tRound();
 }
@@ -836,7 +836,7 @@ dCalc=function(l,i){
  return {p,a:[String(v),...(p.includes('何円')?[v+'円']:p.includes('面積')?[v+'cm²',v+'平方cm']:p.includes('何本')?[v+'本']:p.includes('何通り')?[v+'通り']:p.includes('何こ')||p.includes('全部')?[v+'個',v+'こ']:[])],e,cat:'計算・推理',visual:null};
 };
 dPool=function(l){
- const f=qTake(dFacts(l),9,'facts:'+l),m=[...D_MULTI[l],...Q_MULTI_MORE[l]].map(([p,...aa])=>({p,items:aa.map(x=>x.split('/')),e:'すべての正解を確認しよう。',cat:'多答',stage:2,visual:null}));
+ const f=qTake(dFacts(l),9,'facts27:'+l),m=[...D_MULTI[l],...Q_MULTI_MORE[l]].map(([p,...aa])=>({p,items:aa.map(x=>x.split('/')),e:'すべての正解を確認しよう。',cat:'多答',stage:2,visual:null}));
  return [f.slice(0,4).map(q=>({...q,stage:0})),Array.from({length:4},(_,i)=>({...dCalc(l,i),stage:1})),qTake(m,3,'multi:'+l),Array.from({length:4},(_,i)=>dMemory(l,i)),f.slice(4,9).map(q=>({...q,stage:4}))];
 };
 
@@ -1188,7 +1188,7 @@ const Q_BANK27=[[{"cat":"動物","p":"おなかの袋で子どもを育て、ぴ
 const qFacts26=dFacts;
 dFacts=function(l){return [...qFacts26(l),...Q_BANK27[l].map(q=>({...q,a:q.a.slice()}))]};
 const home26Record=record;
-record=function(){home26Record();$('record').textContent='知識問題 '+D_NAMES.reduce((n,_,l)=>n+dFacts(l).length,0)+'問・8段階の難易度・非公式オリジナルゲーム'};
+record=function(){home26Record();$('record').textContent='知識問題 '+D_NAMES.reduce((n,_,l)=>n+dFacts(l).length,0)+'問 ／ '+$('record').textContent};
 function home27(){
  const count=dFacts(dLevel).length;
  set('homeBankCount',count+' 問');set('homeLevel','LV.'+(dLevel+1)+' '+D_NAMES[dLevel]);
