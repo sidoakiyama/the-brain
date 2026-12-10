@@ -1405,7 +1405,7 @@ tJudge=function(ok,...args){const active=T?.phase==='answer';host31TJudge(ok,...
 const host31TReview=tReview;
 tReview=function(msg){const active=T&&T.phase!=='review';host31TReview(msg);if(active&&T?.phase==='review')host31Say('tour',host31Result(T.q,T.moment29?.pending??-1))};
 const host31TFinish=tFinishMatch;
-tFinishMatch=function(){host31TFinish();if(T?.phase==='matchend')host31Say('tour',T.match.winner?.you?'勝利。次のラウンドへ。':'対戦終了。')};
+tFinishMatch=function(){host31TFinish();if(T?.phase==='matchend')host31Say('tour',T.match.winner?.you?(T.round===2?'決勝戦、勝利。':'勝利。次のラウンドへ。'):'対戦終了。')};
 const host31TAdvance=tAdvance;
 tAdvance=function(){host31TAdvance();if(T?.phase==='end')host31Say('tour',T.bracket[2][0]?.winner?.you?'優勝。おめでとうございます。':'大会終了。')};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)host31Stop()});
