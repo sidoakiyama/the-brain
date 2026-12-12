@@ -1833,13 +1833,14 @@ question=function(){show('cpu38Status',false);tempo38Question();tempo38Sync()};
 const tempo38Buzz=buzz;
 buzz=function(...args){tempo38Buzz(...args);tempo38Sync()};
 const tempo38Judge=judge;
-judge=function(...args){tempo38Judge(...args);tempo38Sync()};
+judge=function(good,value){if(S?.phase==='answer'&&performance.now()>=S.deadline){good=false;value='時間切れ'}tempo38Judge(good,value);tempo38Sync()};
+const tempo38TJudge=tJudge;tJudge=function(ok,value){if(T?.phase==='answer'&&performance.now()>=T.deadline38){ok=false;value='時間切れ'}tempo38TJudge(ok,value)};
 const tempo38Review=finish;
 finish=function(...args){tempo38Review(...args);tempo38Sync()};
 const tempo38Home=goHome;
 goHome=function(){show('cpu38Status',false);tempo38Home()};
 function tempo38IME(formId,inputId){
- const input=$(inputId),form=$(formId),submit=form.onsubmit;if(!input||!submit)return;
+ const input=$(inputId),form=$(formId),submit=form?.onsubmit;if(!input||!submit)return;
  let composing=false,blocked=false;
  input.addEventListener('compositionstart',()=>{composing=true});
  input.addEventListener('compositionend',()=>{composing=false});
@@ -1848,5 +1849,5 @@ function tempo38IME(formId,inputId){
  input.addEventListener('blur',()=>{composing=false;blocked=false});
  form.onsubmit=e=>{if(composing||blocked||e.isComposing){e.preventDefault();return}submit.call(form,e)};
 }
-for(const [form,input] of [['answerform','answer'],['tform','tanswer'],['kform','kanswer'],['fform','fanswer'],['zform','zanswer'],['vform','vanswer'],['pform','panswer'],['stForm','stAnswer'],['w33form','w33answer']])tempo38IME(form,input);
+for(const [form,input] of [['answerform','answer'],['tform','tanswer'],['kform','kanswer'],['fform','fanswer'],["sform","sanswer"],['vform','vanswer'],['pform','panswer'],['stForm','stAnswer'],['w33form','w33answer']])tempo38IME(form,input);
 </script></body></html>
