@@ -24,3 +24,8 @@ Prioritize broadcast-quality quiz presentation, difficulty calibration, answer n
 - Allocate detail and contrast according to importance: foreground subjects and meaningful state changes receive the strongest treatment; scenery and secondary information remain quiet. Inspect assets at actual display scale, with consistent lighting, grounding, proportions, and silhouette where applicable.
 - Make the visual theme express real state and progress, but keep time-critical information and input immediately readable. Treat predictable motion, meaningful feedback, and ease of input as separate quality checks. Keep input available during animation and respect reduced-motion/audio preferences.
 - Compare before/after captures at identical viewport, state, and motion settings. Evaluate art quality separately from layout and interaction quality; do not equate asset complexity or additional decoration with a more polished product.
+
+## Gameplay composition and responsive height
+- Design the primary task or game stage, essential status, controls, and secondary information as a coherent composition rather than defaulting to generic dashboard panels. Keep time-critical state explicit and legible.
+- For major layout changes, compare genuinely different compositions with the same assets, state, viewport and timing. Measure input visibility, scrolling, and task flow separately from aesthetic preference.
+- Test short as well as narrow viewports; prioritize primary input when screen height or the software keyboard limits space. Preserve settings, exit controls, keyboard order and accessibility. Remove unnecessary navigation during focused tasks where appropriate. Do not equate larger visual areas with higher quality.
