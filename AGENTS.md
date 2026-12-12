@@ -29,3 +29,8 @@ Prioritize broadcast-quality quiz presentation, difficulty calibration, answer n
 - Design the primary task or game stage, essential status, controls, and secondary information as a coherent composition rather than defaulting to generic dashboard panels. Keep time-critical state explicit and legible.
 - For major layout changes, compare genuinely different compositions with the same assets, state, viewport and timing. Measure input visibility, scrolling, and task flow separately from aesthetic preference.
 - Test short as well as narrow viewports; prioritize primary input when screen height or the software keyboard limits space. Preserve settings, exit controls, keyboard order and accessibility. Remove unnecessary navigation during focused tasks where appropriate. Do not equate larger visual areas with higher quality.
+
+## First-time experience and direct start
+- Make the product identity, immediate goal and primary action visible without unnecessary scrolling or forced splash delays. Keep direct access for returning users.
+- Teach controls in context through meaningful actions. Offer optional practice when useful, separate from competitive ratings and records; preserve skip and replay paths. Respect audio and motion preferences.
+- Test initial load, direct start, practice where applicable, first feedback and replay on wide, narrow and short viewports. Measure primary action visibility, required steps and task completion separately from visual preference. Automated checks do not establish human comprehension, enjoyment or retention.
