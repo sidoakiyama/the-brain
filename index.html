@@ -940,7 +940,7 @@ const C_BADGES=[
  ['week','一週間の探究者','7日連続で正答を記録','7D',p=>p.bestStreak>=7],
  ['puzzle','ひらめきの天才','ひらめき決戦をヒントなしで全問正解','閃',p=>p.modes.puzzle?.perfect>0],
  ['duel32','決勝の勝負師','先取決勝大会で優勝','Ⅴ',p=>p.modes.tourDuel?.wins>0],
- ['daily40','日々の研鑽','日替わりチャレンジを7日完了','7',p=>p.modes.daily?.games>=7],
+ ['daily40','日々の研鑽','日替わりチャレンジを7回完了','7',p=>p.modes.daily?.games>=7],
  ['quick34','早押しの精鋭','早押し10問で勝利','10',p=>p.modes.quick?.wins>0],
  ['word33','言葉の覇者','ことば王総合戦で全問正解','文',p=>p.modes.word?.perfect>0],
  ['allseven','七つの才能','クラシック以外の7主要競技を完了','VII',p=>['champ','kanji','flash','spatial','tournament','visual','puzzle'].every(m=>m==='tournament'?['tournament','tourSprint','tourGrand','tourDuel'].some(k=>p.modes[k]?.games>0):p.modes[m]?.games>0)]
