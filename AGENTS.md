@@ -19,3 +19,8 @@
 
 ## Project priorities
 Prioritize broadcast-quality quiz presentation, difficulty calibration, answer normalization, accessibility, and quick feedback. Test accepted variants and avoid revealing answers prematurely.
+
+## Visual craft and interaction review
+- Allocate detail and contrast according to importance: foreground subjects and meaningful state changes receive the strongest treatment; scenery and secondary information remain quiet. Inspect assets at actual display scale, with consistent lighting, grounding, proportions, and silhouette where applicable.
+- Make the visual theme express real state and progress, but keep time-critical information and input immediately readable. Treat predictable motion, meaningful feedback, and ease of input as separate quality checks. Keep input available during animation and respect reduced-motion/audio preferences.
+- Compare before/after captures at identical viewport, state, and motion settings. Evaluate art quality separately from layout and interaction quality; do not equate asset complexity or additional decoration with a more polished product.
