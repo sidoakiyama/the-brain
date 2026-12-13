@@ -1982,7 +1982,7 @@ const elite41Old=pMake;
 pMake=function(l,i,used){if(l>=6&&i%4!==3){return elite41Make(l,i%4)}return elite41Old(l,i,used)};
 
 
-const P42_COMMON=[{"words":["気","電","水"],"choices":["圧","畑","森","筆"],"answer":"圧","why":"気圧・電圧・水圧"},{"words":["文","数","化"],"choices":["学","畑","海","箱"],"answer":"学","why":"文学・数学・化学"},{"words":["上","下","左"],"choices":["側","塩","皿","畑"],"answer":"側","why":"上側・下側・左側"},{"words":["動","植","鉱"],"choices":["物","雨","門","船"],"answer":"物","why":"動物・植物・鉱物"},{"words":["陸","海","空"],"choices":["軍","皿","筆","机"],"answer":"軍","why":"陸軍・海軍・空軍"}];
+const P42_COMMON=[{"words":["解○","○明","○得"],"choices":["説","答","釈","消"],"answer":"説","why":"解説・説明・説得"},{"words":["証○","○確","○白"],"choices":["明","拠","言","文"],"answer":"明","why":"証明・明確・明白"},{"words":["推○","○想","○論"],"choices":["理","測","定","薦"],"answer":"理","why":"推理・理想・理論"},{"words":["帰○","○得","○入"],"choices":["納","宅","還","属"],"answer":"納","why":"帰納・納得・納入"},{"words":["連○","○合","○果"],"choices":["結","絡","続","携"],"answer":"結","why":"連結・結合・結果"}];
 function p42Lang(l){
  const syll=['maku','seno','tavi','nelo','riku','poma','feni','galo','zumi','keto','bari','lusa'],tokens=shuffle(syll).slice(0,6);
  const nouns=shuffle(['鳥','魚','花','木','犬','猫']).slice(0,3),adj=shuffle(['赤い','青い','白い','黒い','大きい','小さい']).slice(0,3);
@@ -2022,7 +2022,7 @@ function p42Info(l){
    const b=target[j];if(i<j)candidates.push({t:a+'の席は'+b+'の席より左。',test:p=>p.indexOf(a)<p.indexOf(b),kind:'left',a,b});
    if(j===i+1)candidates.push({t:a+'のすぐ右に'+b+'。',test:p=>p.indexOf(b)===p.indexOf(a)+1,kind:'next',a,b});
    if(i<j&&j-i>1)candidates.push({t:a+'と'+b+'の間に'+(j-i-1)+'席ある。',test:p=>Math.abs(p.indexOf(a)-p.indexOf(b))===j-i,kind:'gap',a,b,gap:j-i});
-   if(target[j]!==ans)candidates.push({t:names[i]+'は'+target[j]+'ではない。',test:p=>p[i]!==target[j],kind:'not',i,a:target[j]});
+   if(i!==targetIndex||target[j]!==ans)candidates.push({t:names[i]+'は'+target[j]+'ではない。',test:p=>p[i]!==target[j],kind:'not',i,a:target[j]});
   }
  }
  for(const c of shuffle(candidates)){
@@ -2035,7 +2035,7 @@ function p42Info(l){
 function p42Common(used){
  let pool=P42_COMMON.filter((_,i)=>!used.has('common42:'+i));if(!pool.length)pool=P42_COMMON;
  const q=shuffle(pool)[0];used.add('common42:'+P42_COMMON.indexOf(q));
- return {...pQuestionData(7,'「'+q.words.join('・')+'」のそれぞれの後ろに同じ漢字1字を足すと、3つとも一般的な言葉になる。次の選択肢から選べ。',[q.answer],'3語それぞれについて自然な言葉になるか確認する。',q.why+'。',[],shuffle(q.choices)),strict:true,p42:{type:'common',words:q.words}}
+ return {...pQuestionData(7,'「'+q.words.join('・')+'」の○に同じ漢字1字を入れると、3つとも一般的な熟語になる。選択肢：'+q.choices.join('・')+'。',[q.answer],'3語それぞれについて自然な言葉になるか確認する。',q.why+'。',[],shuffle(q.choices)),strict:true,p42:{type:'common',words:q.words}}
 }
 const p42Old=pMake;
 pMake=function(l,i,used){
