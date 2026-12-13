@@ -1789,9 +1789,9 @@ function cpu43Accuracy(p,d,l,kind,q={}){
  if(!p)return cpuAccuracy(d,l,kind);
  let affinity=0,cat=String(q.cat||'');
  if(kind==='know'){
-  if(p===T_CPUS[1]&&/数学|算数|計算|物理/.test(cat))affinity=.25;
-  if(p===T_CPUS[3]&&/歴史|地理|文学|芸術|音楽/.test(cat))affinity=.05;
-  if(p===T_CPUS[2]&&/数学|算数/.test(cat))affinity=-.06;
+  if(p.name===T_CPUS[1].name&&/数学|算数|計算|物理/.test(cat))affinity=.25;
+  if(p.name===T_CPUS[3].name&&/歴史|地理|文学|芸術|音楽/.test(cat))affinity=.05;
+  if(p.name===T_CPUS[2].name&&/数学|算数/.test(cat))affinity=-.06;
  }
  return cpu43Clamp((p[kind]??p.know)+[-.18,0,.09][d]+(3-l)*.045+affinity,.14,.97)
 }
@@ -1827,8 +1827,8 @@ function quick35Save(s){
  return q.result={st,record,best,saved,series:[...previous.slice(0,9).reverse(),record]}
 }
 function quick35Home(){
- const records=quick35History.filter(r=>r.key===quick35Key(dLevel,mode,level,cpu43Selected==='random'?null:cpu43ByName(cpu43Selected))),el=$('quick35Home');el.replaceChildren();
- const label=document.createElement('span');label.textContent='早押し10問 ／ '+D_NAMES[dLevel];el.append(label);
+ const prefix=dLevel+':cpu:'+level+':',random=mode==='cpu'&&cpu43Selected==='random',records=quick35History.filter(r=>random?r.key.startsWith(prefix):r.key===quick35Key(dLevel,mode,level,cpu43ByName(cpu43Selected))),el=$('quick35Home');el.replaceChildren();
+ const label=document.createElement('span');label.textContent='早押し10問 ／ '+D_NAMES[dLevel]+(mode==='cpu'?' ／ '+(random?'全CPU':cpu43Selected):'');el.append(label);
  const value=document.createElement('b');value.textContent=records.length?'直近 '+records[0].score+' PT ／ 最高 '+Math.max(...records.map(r=>r.score))+' PT':'この設定の詳細戦績はまだありません';el.append(value)
 }
 function quick35Live(){
