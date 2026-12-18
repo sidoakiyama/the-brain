@@ -28,3 +28,7 @@ The previous complete operating guide is preserved in [docs/design-guide-pre-stu
 ## Project priorities
 Prioritize broadcast-quality quiz presentation, difficulty calibration, answer normalization, accessibility, and quick feedback. Test accepted variants and avoid revealing answers prematurely.
 - Candidate only: Interface Sounds (https://kenney.nl/assets/interface-sounds); audition individually against existing broadcast style, no mandatory audio.
+
+## Studies 41–45 — applying a visual change
+For relevant UI changes, compare the same task at start, mid-flow and completion, including a final error. Preserve hit areas and readable text when reshaping artwork. Check cropping at short and narrow sizes. Where helpful, repeat a product-specific cue from the prompt at the action and result. Keep question cues and feedback aligned without exposing the answer early.
+Distinguish guidance, implemented code and verified live behavior in reports. [Study notes](https://github.com/sidoakiyama/time-clash/blob/main/docs/design-study-45.md).
